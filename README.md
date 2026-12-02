@@ -81,13 +81,13 @@ Set your own team and bundle ID in `project.yml` before running on a device.
 
 ArrowMic is **source-available** under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): free for personal use, study, research, and use by non-profits, schools and public bodies, as the license allows. It is not an OSI open source license, because it does not allow commercial use.
 
-**Commercial use** needs a commercial license: [sean@ownlocus.com](mailto:sean@ownlocus.com).
+**Commercial use** needs a commercial license: [license@ownlocus.com](mailto:license@ownlocus.com).
 
 The Jost font is under the SIL Open Font License 1.1 (`App/ArrowMic/Resources/Fonts/OFL.txt`). See [NOTICE](NOTICE) for third-party parts.
 
 ## Feedback
 
-Bug reports and questions are welcome in [Issues](../../issues) or by email at sean@ownlocus.com. We are not taking pull requests yet.
+Bug reports and questions are welcome in [Issues](../../issues) or by email at [hello@ownlocus.com](mailto:hello@ownlocus.com). We are not taking pull requests yet.
 
 ## Follow
 
