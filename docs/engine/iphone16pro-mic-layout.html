@@ -1,0 +1,156 @@
+<title>iPhone 16 Pro Mics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--dim:light-dark(#3d5d6b,#9fc3d1);--line:light-dark(#06222e,#cfe7ef);--body:light-dark(#ffffff,#0b2f3d);--mic:#ff2e7e;--axis:light-dark(#1d5fd6,#7fb0ff);--rule:light-dark(#b9d9e4,#1d4757)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,48px)/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:700 22px/1.2 "Space Grotesk",system-ui,sans-serif;margin:0 0 10px}
+.lede{max-width:70ch;margin:0;color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:24px;align-items:start}
+.fig{background:var(--body);border:1px solid var(--rule);border-radius:14px;padding:12px}
+.fig svg{display:block;width:100%;height:auto}
+.fig svg text{font:600 4.2px Inter,system-ui,sans-serif;fill:var(--ink)}
+.fig svg .small{font-size:3.4px;fill:var(--dim);font-weight:400}
+.cap{font-size:13px;color:var(--dim);margin:8px 4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--dim);border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--mic);color:#fff;font:700 12px Inter,sans-serif}
+.block{margin-bottom:26px}
+.note{font-size:14px;color:var(--dim);margin:8px 0 0}
+.finding{border-left:3px solid var(--mic);padding:2px 0 2px 12px;margin:0 0 10px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:9px;background:color-mix(in srgb,var(--axis) 16%,transparent);color:var(--axis)}
+.warn{background:color-mix(in srgb,var(--mic) 16%,transparent);color:var(--mic)}
+a{color:var(--axis)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>iPhone 16 Pro: four mics, one long axis</h1>
+  <p class="lede">Mic positions from Apple's dimensional drawing (2024-09-19). The top-to-bottom spacing is about 149 mm, and left to right is only about 34 mm. That explains both problems we measured on a test iPhone 16 Pro: the weak left/right (Z) channel, and direction breaking above about 1.2–1.5 kHz.</p>
+
+  <div class="grid">
+    <div>
+      <div class="fig">
+        <svg id="dwg" viewBox="0 0 150 205" role="img" aria-label="iPhone 16 Pro front, side and bottom views with microphone positions"></svg>
+      </div>
+      <p class="cap">To scale, in mm. Front view as you look at the screen. Side view: front face on the left. Bottom edge: seen from below, same left/right as the front view. Pink = microphone. Blue = FOA axes as measured on a test iPhone 16 Pro lying flat.</p>
+    </div>
+
+    <div>
+      <div class="block">
+        <h2>Where the mics are</h2>
+        <div class="scroll"><table>
+          <thead><tr><th></th><th>Mic</th><th>x</th><th>y</th><th>Surface</th></tr></thead>
+          <tbody id="mics"></tbody>
+        </table></div>
+        <p class="note">x from the left edge, y from the top edge, as you look at the screen (mm). Phone 71.45 × 149.61 × 8.25. Source: <a href="https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-16-pro.pdf">Apple, iPhone 16 Pro dimensional drawing</a>, sheet 1 (detail A, detail D, bottom view).</p>
+      </div>
+
+      <div class="block">
+        <h2>Spacing sets the usable band</h2>
+        <div class="scroll"><table>
+          <thead><tr><th>Pair</th><th>Distance</th><th>Alias above ≈</th></tr></thead>
+          <tbody id="pairs"></tbody>
+        </table></div>
+        <p class="note">Alias limit = c / (2d), with c = 343 m/s. Above it, a pair's phase no longer gives one direction. Distances use the slot centre for the front mic.</p>
+      </div>
+
+      <div class="block">
+        <h2>What this means for the app</h2>
+        <p class="finding"><b>Top–bottom (FOA Y) is the long axis.</b> It gives strong direction below about 1.2 kHz, but it aliases above that. In the gyro run (truth 0°), the bands up to 1.5 kHz read 3°, 22° and −9°, and the 1.5–6 kHz bands read −124° to 175°. <span class="tag">measured</span></p>
+        <p class="finding"><b>Left–right (FOA Z) has only about 34 mm.</b> It comes from the two bottom mics and the centred rear mic, so it is weak. We measured Z at about −8 dB relative to Y. <span class="tag">measured</span></p>
+        <p class="finding"><b>Front/back (FOA X) has only 8.25 mm</b> of thickness. With the phone flat it is the vertical axis, and it carried a constant bias in our runs. <span class="tag">measured</span></p>
+        <p class="note"><span class="tag warn">not given by Apple</span> The exact point of the front mic inside the receiver slot. Apple's FOA encoder and its axis convention. The axes shown come from our runs on a test iPhone 16 Pro, not from documentation.</p>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<script>
+{
+const W = 71.45, L = 149.61, T = 8.25;
+// Positions from Apple's drawing, front-view coordinates (mm). z: 0 = screen face, T = back face.
+const mics = [
+  {id: 1, name: "Front mic", x: 35.72, y: 0.8, z: 0, surf: "Front, in receiver slot (14.02 wide)", xs: "28.7–42.7", ys: "≈ 0.5–1.2", slot: true},
+  {id: 2, name: "Rear mic", x: 71.45 - 38.00, y: 34.14, z: T, surf: "Back, beside rear camera 3 (Ø 0.75)", xs: "33.45", ys: "34.14"},
+  {id: 3, name: "Bottom mic 1", x: 21.96, y: L, z: T / 2, surf: "Bottom edge, 2nd port left of USB-C", xs: "≈ 21.96", ys: "149.61"},
+  {id: 4, name: "Bottom mic 2", x: 56.25, y: L, z: T / 2, surf: "Bottom edge, right-most port", xs: "56.25", ys: "149.61"}
+];
+document.getElementById("mics").innerHTML = mics.map(m =>
+  `<tr><td><span class="dot">${m.id}</span></td><td>${m.name}</td><td class="n">${m.xs}</td><td class="n">${m.ys}</td><td>${m.surf}</td></tr>`).join("");
+
+const pairs = [[1,3],[1,4],[2,3],[2,4],[1,2],[3,4]].map(([a,b]) => {
+  const p = mics[a-1], q = mics[b-1];
+  const d = Math.hypot(p.x-q.x, p.y-q.y, p.z-q.z);
+  return {a, b, d, f: 343 / (2 * d / 1000)};
+});
+document.getElementById("pairs").innerHTML = pairs.map(p =>
+  `<tr><td><span class="dot">${p.a}</span> – <span class="dot">${p.b}</span></td><td class="n">${p.d.toFixed(1)} mm</td><td class="n">${p.f >= 1000 ? (p.f/1000).toFixed(2)+" kHz" : Math.round(p.f)+" Hz"}</td></tr>`).join("");
+
+// Drawing: front view at (ox, oy); side view to the right; bottom edge below.
+const ox = 8, oy = 12, sx = ox + W + 22, by = oy + L + 14;
+const r = 7.5; // corner radius
+const ports = [19.70, 21.96, 24.21, 47.23, 49.49, 51.74, 54.00, 56.25];
+let s = "";
+s += `<defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L6,3L0,6z" fill="var(--axis)"/></marker></defs>`;
+// Front view body + screen.
+s += `<rect x="${ox}" y="${oy}" width="${W}" height="${L}" rx="${r}" fill="var(--body)" stroke="var(--line)" stroke-width=".6"/>`;
+s += `<rect x="${ox+2.44}" y="${oy+2.41}" width="${W-4.88}" height="${L-4.82}" rx="${r-2}" fill="none" stroke="var(--rule)" stroke-width=".4"/>`;
+s += `<rect x="${ox+35.72-9.87}" y="${oy+7.79-5.12/2}" width="19.74" height="5.12" rx="2.55" fill="var(--rule)"/>`;
+// Receiver slot with front mic.
+s += `<rect x="${ox+35.72-7.01}" y="${oy+0.2}" width="14.02" height="1.2" rx=".6" fill="var(--mic)" opacity=".35"/>`;
+// Rear mic seen through (dashed) and camera module outline (back, mirrored).
+s += `<rect x="${ox+W-46.54}" y="${oy+1.04}" width="45.5" height="45.5" rx="9" fill="none" stroke="var(--dim)" stroke-width=".35" stroke-dasharray="1.2 1"/>`;
+s += `<text class="small" x="${ox+W-44}" y="${oy+50.5}">rear camera (behind)</text>`;
+// Baselines.
+const P = m => [ox + m.x, oy + Math.min(m.y, L - 0.6)];
+[[1,3],[1,4],[3,4]].forEach(([a,b]) => { const [x1,y1] = P(mics[a-1]), [x2,y2] = P(mics[b-1]);
+  s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mic)" stroke-width=".35" stroke-dasharray="1.5 1.2" opacity=".8"/>`; });
+// FOA axes (measured), from the phone centre.
+const cx = ox + W/2, cy = oy + L/2;
+s += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-30}" stroke="var(--axis)" stroke-width=".8" marker-end="url(#ah)"/>`;
+s += `<text x="${cx+2}" y="${cy-27}" style="fill:var(--axis)">+Y top</text>`;
+s += `<line x1="${cx}" y1="${cy}" x2="${cx+24}" y2="${cy}" stroke="var(--axis)" stroke-width=".8" marker-end="url(#ah)"/>`;
+s += `<text x="${cx+8}" y="${cy-2.5}" style="fill:var(--axis)">+Z right</text>`;
+s += `<circle cx="${cx}" cy="${cy}" r="2.6" fill="var(--body)" stroke="var(--axis)" stroke-width=".6"/><path d="M${cx-1.6},${cy-1.6}L${cx+1.6},${cy+1.6}M${cx+1.6},${cy-1.6}L${cx-1.6},${cy+1.6}" stroke="var(--axis)" stroke-width=".5"/>`;
+s += `<text x="${cx-17}" y="${cy+8}" style="fill:var(--axis)">X out of back</text>`;
+// Mic markers on the front view.
+const marker = (x, y, id, dashed) => `<circle cx="${x}" cy="${y}" r="3.1" fill="var(--mic)" ${dashed ? 'fill-opacity=".55" stroke="var(--mic)" stroke-dasharray="1 .7" stroke-width=".5"' : ''}/><text x="${x}" y="${y+1.5}" text-anchor="middle" style="fill:#fff;font-size:4px;font-weight:700">${id}</text>`;
+s += marker(ox+35.72, oy+0.8, 1);
+s += marker(ox+mics[1].x, oy+mics[1].y, 2, true);
+s += marker(ox+mics[2].x, oy+L-0.6, 3);
+s += marker(ox+mics[3].x, oy+L-0.6, 4);
+s += `<text class="small" x="${ox}" y="${oy-4}">Front</text>`;
+// Dimensions.
+s += `<text class="small" x="${ox+W/2}" y="${oy+L+7}" text-anchor="middle">71.45 wide · 34.3 between bottom mics</text>`;
+s += `<text class="small" x="${ox-2}" y="${oy+L/2}" text-anchor="middle" transform="rotate(-90 ${ox-2} ${oy+L/2})">149.61 tall</text>`;
+// Side view (front face left).
+s += `<rect x="${sx}" y="${oy}" width="${T}" height="${L}" rx="3" fill="var(--body)" stroke="var(--line)" stroke-width=".6"/>`;
+s += `<rect x="${sx+T}" y="${oy+1.04}" width="4.28" height="45.5" rx="2" fill="var(--body)" stroke="var(--dim)" stroke-width=".4"/>`;
+s += marker(sx+0.2, oy+0.8, 1) + marker(sx+T+2.2, oy+34.14, 2, true) + marker(sx+T/2, oy+L-0.6, "3·4");
+s += `<text class="small" x="${sx-2}" y="${oy-4}">Side</text>`;
+s += `<text class="small" x="${sx+T/2}" y="${oy+L+7}" text-anchor="middle">8.25</text>`;
+s += `<text class="small" x="${sx+T+6}" y="${oy+60}">camera</text><text class="small" x="${sx+T+6}" y="${oy+64}">plateau</text>`;
+s += `<text class="small" x="${sx-1}" y="${oy+100}" text-anchor="end">screen</text><text class="small" x="${sx+T+1.5}" y="${oy+100}">back</text>`;
+// Bottom edge.
+s += `<rect x="${ox}" y="${by}" width="${W}" height="${T}" rx="3" fill="var(--body)" stroke="var(--line)" stroke-width=".6"/>`;
+s += `<rect x="${ox+30.86}" y="${by+T/2-1.6}" width="${40.58-30.86}" height="3.2" rx="1.6" fill="none" stroke="var(--ink)" stroke-width=".5"/>`;
+ports.forEach(px => { const mic = px === 21.96 || px === 56.25;
+  s += `<circle cx="${ox+px}" cy="${by+T/2}" r="${mic ? 1.1 : .68}" fill="${mic ? 'var(--mic)' : 'none'}" stroke="${mic ? 'var(--mic)' : 'var(--ink)'}" stroke-width=".35"/>`; });
+s += `<text class="small" x="${ox}" y="${by-2.5}">Bottom edge (pink = mic 3, mic 4; open = other ports, speaker on the right)</text>`;
+s += `<text x="${ox+21.96}" y="${by+T+5.5}" text-anchor="middle" style="fill:var(--mic)">3</text><text x="${ox+56.25}" y="${by+T+5.5}" text-anchor="middle" style="fill:var(--mic)">4</text>`;
+s += `<text class="small" x="${ox+35.72}" y="${by+T+5.5}" text-anchor="middle">USB-C</text>`;
+document.getElementById("dwg").innerHTML = s;
+}
+</script>

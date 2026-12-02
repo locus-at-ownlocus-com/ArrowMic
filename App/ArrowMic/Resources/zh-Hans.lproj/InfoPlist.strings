@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "ArrowMic 使用 iPhone 麦克风录音，并将拾音方向对准你选择的人。";
+"NSCameraUsageDescription" = "ArrowMic 不使用相机，只录制声音。";

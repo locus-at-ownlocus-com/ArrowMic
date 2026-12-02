@@ -1,0 +1,34 @@
+{
+  "identifier": "298E8CC3-99F9-41F1-83F2-F56CE1D9D04B",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "6841485601",
+      "localizations": [
+        {
+          "description": "Record as long as you need.",
+          "displayName": "Full version",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.ownlocus.arrowmic.unlock",
+      "referenceName": "ArrowMic Full Version",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "6841485574",
+    "_developerTeamID": "K9T8ZWNN2U",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

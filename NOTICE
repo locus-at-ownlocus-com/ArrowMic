@@ -1,0 +1,19 @@
+ArrowMic
+Copyright 2026 Communication Geometry LLC
+
+Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE.md).
+Required Notice: Copyright 2026 Communication Geometry LLC (https://www.ownlocus.com/arrowmic)
+Commercial licenses: sean@ownlocus.com
+
+Third-party parts:
+
+- Jost font (App/ArrowMic/Resources/Fonts/Jost-*.ttf)
+  Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+  SIL Open Font License 1.1, full text in App/ArrowMic/Resources/Fonts/OFL.txt.
+
+- Silero VAD v6.2.1 (not in this repository; downloaded by
+  ArrowMicKit/scripts/fetch-vad-model.sh from a CoreML export on Hugging Face)
+  Copyright (c) 2020-present Silero Team, MIT License
+  (https://github.com/snakers4/silero-vad).
+
+Apple, iPhone, TestFlight and App Store are trademarks of Apple Inc.

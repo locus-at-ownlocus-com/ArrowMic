@@ -1,0 +1,91 @@
+name: ArrowMicApp
+options:
+  bundleIdPrefix: com.ownlocus
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+packages:
+  ArrowMicKit:
+    path: ../../ArrowMicKit
+targets:
+  ArrowMic:
+    type: application
+    platform: iOS
+    dependencies:
+      - package: ArrowMicKit
+    sources:
+      - path: Sources
+      - path: Resources
+        excludes: ["Fonts/FONT-LICENSE-NOTE.md"]
+    info:
+      path: Sources/Info.plist
+      properties:
+        UIBackgroundModes: [audio]
+        ITSAppUsesNonExemptEncryption: false
+        # INFOPLIST_KEY_ settings do not reach a custom Info.plist for these keys: set them here.
+        UIAppFonts: [Jost-Medium.ttf, Jost-Regular.ttf]
+        UIFileSharingEnabled: true
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ownlocus.arrowmic
+        PRODUCT_NAME: ArrowMic
+        DEVELOPMENT_TEAM: K9T8ZWNN2U
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: ArrowMic
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: ArrowMic records with the iPhone microphones, aimed at the person you choose.   # keep equal to Resources/en.lproj/InfoPlist.strings
+        INFOPLIST_KEY_NSCameraUsageDescription: "ArrowMic does not use the camera. It records audio only."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "6"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LOCALIZATION_PREFERS_STRING_CATALOGS: NO
+        SWIFT_EMIT_LOC_STRINGS: YES
+  ArrowMicTests:
+    type: bundle.unit-test
+    platform: iOS
+    dependencies:
+      - target: ArrowMic
+    sources:
+      - path: Tests
+      - path: StoreKit
+        buildPhase: resources
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        DEVELOPMENT_TEAM: K9T8ZWNN2U
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ArrowMic.app/ArrowMic"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  ArrowMicUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    dependencies:
+      - target: ArrowMic
+    sources:
+      - path: UITests
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        DEVELOPMENT_TEAM: K9T8ZWNN2U
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: ArrowMic
+schemes:
+  ArrowMic:
+    build:
+      targets:
+        ArrowMic: all
+        ArrowMicTests: [test]
+        ArrowMicUITests: [test]
+    run:
+      storeKitConfiguration: StoreKit/ArrowMic.storekit
+    test:
+      targets: [ArrowMicTests, ArrowMicUITests]
