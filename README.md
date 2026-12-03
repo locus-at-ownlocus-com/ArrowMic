@@ -35,6 +35,15 @@ No mic to buy, carry, plug in or charge. The phone you already have does it.
 - **Screen off:** recording continues in the background and with the screen locked.
 - **Private:** works offline. No account. No data collected. Recordings stay on your iPhone until you share them.
 
+## See it work
+
+| The arrow follows the voice (1:23) | One person vs. two people (0:47) |
+|:---:|:---:|
+| [<img src="docs/demo/demo-1-poster.jpg" width="200" alt="Demo 1: ArrowMic on an iPhone in front of a laptop playing a video">](docs/demo/ArrowMic-demo-1-arrow-follows.mp4) | [<img src="docs/demo/demo-2-poster.jpg" width="420" alt="Demo 2: iPhone between two laptops, voice on the left, music on the right">](docs/demo/ArrowMic-demo-2-one-vs-two.mp4) |
+| A video plays on the laptop. The arrow keeps pointing at the sound while the phone is turned. | Voice on the left, music on the right. **One person** keeps the voice and turns the music down; **Two people** keeps both. The ArrowMic audio was recorded in the same setup, just after filming. |
+
+The sound source in both demos is a YouTube video playing on a laptop. Tested on iPhone 16 Pro.
+
 ## Which iPhones can aim
 
 Aiming uses Apple's 4-channel spatial audio (first-order Ambisonics). It is tested on **iPhone 16 Pro**. Apple lists the same four-microphone array on iPhone 16 Pro Max, 17 Pro, 17 Pro Max, 18 Pro and 18 Pro Max. Other iPhone 16 and later models also aim, but are not tested yet; the app says so at first launch. iPhone 15 and older record as a normal microphone.
