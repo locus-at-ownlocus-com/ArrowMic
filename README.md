@@ -14,7 +14,20 @@ Point the arrow at the person who talks. ArrowMic records that voice and turns d
   <a href="https://x.com/ownlocus">@ownlocus on X</a>
 </p>
 
+<p align="center">
+  Engine: <a href="ArrowMicKit"><b>ArrowMicKit</b></a> (Swift package) · App: <a href="App/ArrowMic">App/ArrowMic</a> (SwiftUI) · <a href="LICENSE.md">PolyForm Noncommercial</a> (source-available)
+</p>
+
 ---
+
+## Hear it (sound on)
+
+| One person vs. two people (0:47) | The arrow follows the voice (1:23) |
+|:---:|:---:|
+| [<img src="docs/demo/demo-2-poster.jpg" width="420" alt="Demo: iPhone between two laptops, voice on the left, music on the right">](docs/demo/ArrowMic-demo-2-one-vs-two.mp4) | [<img src="docs/demo/demo-1-poster.jpg" width="200" alt="Demo: ArrowMic on an iPhone in front of a laptop playing a video">](docs/demo/ArrowMic-demo-1-arrow-follows.mp4) |
+| Voice on the left, music on the right. First the room sound, then **One person** (voice kept, music turned down), then **Two people** (both kept). The ArrowMic audio was recorded in the same setup, just after filming. | A video plays on the laptop. The arrow keeps pointing at the sound while the phone is turned. |
+
+The voice in both demos is a YouTube video playing on a laptop; in the one-person-vs-two-people demo the music plays from a second laptop. Tested on iPhone 16 Pro.
 
 ## What it is
 
@@ -34,15 +47,6 @@ No mic to buy, carry, plug in or charge. The phone you already have does it.
 - **Good files:** WAV, 44.1 kHz, 24-bit. Share with AirDrop, Messages, Mail or the Files app.
 - **Screen off:** recording continues in the background and with the screen locked.
 - **Private:** works offline. No account. No data collected. Recordings stay on your iPhone until you share them.
-
-## See it work
-
-| The arrow follows the voice (1:23) | One person vs. two people (0:47) |
-|:---:|:---:|
-| [<img src="docs/demo/demo-1-poster.jpg" width="200" alt="Demo 1: ArrowMic on an iPhone in front of a laptop playing a video">](docs/demo/ArrowMic-demo-1-arrow-follows.mp4) | [<img src="docs/demo/demo-2-poster.jpg" width="420" alt="Demo 2: iPhone between two laptops, voice on the left, music on the right">](docs/demo/ArrowMic-demo-2-one-vs-two.mp4) |
-| A video plays on the laptop. The arrow keeps pointing at the sound while the phone is turned. | Voice on the left, music on the right. **One person** keeps the voice and turns the music down; **Two people** keeps both. The ArrowMic audio was recorded in the same setup, just after filming. |
-
-The sound source in both demos is a YouTube video playing on a laptop. Tested on iPhone 16 Pro.
 
 ## Which iPhones can aim
 
