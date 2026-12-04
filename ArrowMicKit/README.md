@@ -21,20 +21,19 @@ Directional voice pickup for iPhone, built on Apple's first-order Ambisonics (FO
 
 ## Install (Swift Package Manager)
 
-First fetch the VAD model (it is not kept in Git; SHA-256 is checked):
+The VAD model is included (`Sources/ArrowMicKit/Resources/silero_vad.mlmodelc`, 640 KB). `sh scripts/fetch-vad-model.sh` downloads it again from the source and checks SHA-256, if you want to verify it.
 
-```sh
-sh ArrowMicKit/scripts/fetch-vad-model.sh
-```
-
-
-In Xcode, choose File › Add Package Dependencies, then add the repository (or a local path). Or add it in Package.swift:
+In Xcode, choose File › Add Package Dependencies and enter `https://github.com/locus-at-ownlocus-com/ArrowMic`. Or add it in Package.swift:
 
 ```swift
-.package(path: "../arrowmic/ArrowMicKit")
+.package(url: "https://github.com/locus-at-ownlocus-com/ArrowMic", from: "1.0.0")
 ```
 
-For now only a local path works. The package sits in a subfolder of the arrowmic repo and has no release tag yet, and the VAD model must be fetched first. A remote `.package(url:)` needs its own repo or a release with the model attached.
+The public repo has a root `Package.swift` for this package. This folder's `Package.swift` describes the same package for local work (`.package(path:)`).
+
+Then add the product to your target: `.product(name: "ArrowMicKit", package: "ArrowMic")`.
+
+The Silero VAD model (MIT) ships inside your app, so include its notice (`ThirdPartyLicenses/silero-vad-LICENSE.txt`) in your app's acknowledgements.
 
 `DOAEstimator`, `DOAFrame`, `TableFrame` and `Enhancer` are public for the test bench. They are not a stable API yet; integrate through `DirectionalMicrophone` or `FOAProcessor`.
 
@@ -109,4 +108,4 @@ One room. Truth comes from the gyro or from positions confirmed by the tester.
 
 ## License notes
 
-The `silero_vad.mlmodelc` that `scripts/fetch-vad-model.sh` downloads is Silero VAD v6.2.1 (MIT), CoreML export by aufklarer (Hugging Face `aufklarer/Silero-VAD-v6.2.1-CoreML`).
+The included `silero_vad.mlmodelc` (also downloadable with `scripts/fetch-vad-model.sh`) is Silero VAD v6.2.1 (MIT), CoreML export by aufklarer (Hugging Face `aufklarer/Silero-VAD-v6.2.1-CoreML`).

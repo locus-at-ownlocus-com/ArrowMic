@@ -11,9 +11,10 @@ Third-party parts:
   Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
   SIL Open Font License 1.1, full text in App/ArrowMic/Resources/Fonts/OFL.txt.
 
-- Silero VAD v6.2.1 (not in this repository; downloaded by
-  ArrowMicKit/scripts/fetch-vad-model.sh from a CoreML export on Hugging Face)
+- Silero VAD v6.2.1 (ArrowMicKit/Sources/ArrowMicKit/Resources/silero_vad.mlmodelc,
+  CoreML export by aufklarer on Hugging Face, MIT)
   Copyright (c) 2020-present Silero Team, MIT License
-  (https://github.com/snakers4/silero-vad).
+  (https://github.com/snakers4/silero-vad). Full text in
+  ArrowMicKit/ThirdPartyLicenses/silero-vad-LICENSE.txt.
 
 Apple, iPhone, TestFlight and App Store are trademarks of Apple Inc.

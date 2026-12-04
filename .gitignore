@@ -2,6 +2,7 @@
 build/
 DerivedData/
 .build/
+.swiftpm/
 *.xcuserstate
 xcuserdata/
 *.xcodeproj/
@@ -9,5 +10,3 @@ xcuserdata/
 *.caf
 *.m4a
 
-# The VAD model is downloaded by ArrowMicKit/scripts/fetch-vad-model.sh, not committed.
-ArrowMicKit/Sources/ArrowMicKit/Resources/silero_vad.mlmodelc/

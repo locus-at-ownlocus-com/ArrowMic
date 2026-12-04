@@ -17,7 +17,7 @@ It also has engine test modes, chosen with a launch argument:
 Each recording also writes the raw 4-channel FOA and a per-hop CSV to `Documents/raw/`. The CSV holds the direction, the truth angle, the gyro yaw, the settings and the VAD state.
 
 Build steps:
-1. `sh ../../ArrowMicKit/scripts/fetch-vad-model.sh`
+1. (Optional) `sh ../../ArrowMicKit/scripts/fetch-vad-model.sh` re-downloads the included VAD model and checks SHA-256.
 2. `xcodegen generate`
 3. Open `ArrowMic.xcodeproj` and run it on an iPhone 16 or later. Set your own team and bundle ID in `project.yml` first.
 

@@ -77,12 +77,21 @@ The app (`App/ArrowMic`, SwiftUI) adds the recorder, the 44.1 kHz 24-bit WAV wri
 | `App/ArrowMicDemo` | the engine test bench used during development |
 | `docs/engine` | iPhone 16 Pro microphone layout, from Apple's drawings |
 
+## Use the engine in your app
+
+ArrowMicKit is a Swift package. In Xcode, choose File › Add Package Dependencies and enter this repository's URL, or in Package.swift:
+
+```swift
+.package(url: "https://github.com/locus-at-ownlocus-com/ArrowMic", from: "1.0.0")
+```
+
+Then add `.product(name: "ArrowMicKit", package: "ArrowMic")` to your target. The package version (1.0.0) is separate from the app version. The included Silero VAD model is MIT: include its notice in your app.
+
 ## Build from source
 
 Needs Xcode 26 or later, [XcodeGen](https://github.com/yonaskolb/XcodeGen) and an iPhone 16 Pro or newer Pro model for aiming (the Simulator runs the plain-microphone path).
 
 ```sh
-sh ArrowMicKit/scripts/fetch-vad-model.sh   # downloads the VAD model, checks SHA-256
 cd App/ArrowMic
 xcodegen generate
 open ArrowMicApp.xcodeproj

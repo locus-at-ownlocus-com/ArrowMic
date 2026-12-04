@@ -1,6 +1,7 @@
 #!/bin/sh
 # Downloads Silero VAD v6.2.1 (MIT), CoreML export by aufklarer on Hugging Face,
-# into the package resources and checks SHA-256. Run once after cloning:
+# into the package resources and checks SHA-256. Optional: the model is included;
+# this re-downloads it from the source to verify it:
 #   sh ArrowMicKit/scripts/fetch-vad-model.sh
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
